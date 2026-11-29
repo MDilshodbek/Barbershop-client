@@ -4,7 +4,7 @@
     .join-title {
       position: absolute;
       color: #fff;
-      font-family: "Limelight";
+      font-family: var(--font-serif);
       font-size: 80px;
       font-style: normal;
       font-weight: 400;
@@ -24,7 +24,7 @@
         border-radius: 16px;
         overflow: hidden;
         box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
-        font-family: "DM Sans", sans-serif;
+        font-family: var(--font-sans);
 
         display: flex;
         justify-content: center;
@@ -40,7 +40,7 @@
           width: 50%;
           transition: all 0.6s ease-in-out;
           // background: #004034;
-          font-family: "DM Sans", sans-serif;
+          font-family: var(--font-sans);
 
           form {
             height: 100%;
@@ -54,7 +54,7 @@
             .title {
               font-size: 24px;
               font-weight: 700;
-              font-family: "Limelight";
+              font-family: var(--font-serif);
               color: #004034;
               margin-bottom: 10px;
             }
@@ -272,7 +272,7 @@
                   span {
                     color: #fff;
                     text-align: center;
-                    font-family: "Limelight";
+                    font-family: var(--font-serif);
                     font-size: 30px;
                     font-style: normal;
                     font-weight: 400;
@@ -313,7 +313,7 @@
                   span {
                     color: #fff;
                     text-align: center;
-                    font-family: "Limelight";
+                    font-family: var(--font-serif);
                     font-size: 30px;
                     font-style: normal;
                     font-weight: 400;

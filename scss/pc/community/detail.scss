@@ -5,7 +5,7 @@
     .hero-title {
       position: absolute;
       color: #fff;
-      font-family: "Limelight";
+      font-family: var(--font-serif);
       font-size: 80px;
       font-style: normal;
       font-weight: 400;
@@ -45,7 +45,7 @@
               .name {
                 margin-top: 15px;
                 color: #004034;
-                font-family: "Limelight";
+                font-family: var(--font-serif);
                 font-size: 15px;
                 font-style: normal;
                 font-weight: 600;
@@ -63,7 +63,7 @@
             border: 1px solid #c6d984;
             margin-bottom: 10px;
             color: #004034;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 14px;
             font-style: normal;
             font-weight: 500;
@@ -80,7 +80,7 @@
             color: #004034;
             border-radius: 6px;
             margin-bottom: 10px;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 14px;
             font-style: normal;
             font-weight: 500;
@@ -101,7 +101,7 @@
               height: auto;
               .title {
                 color: #004034;
-                font-family: "Limelight";
+                font-family: var(--font-serif);
                 font-size: 24px;
                 font-style: normal;
                 font-weight: 600;
@@ -110,7 +110,7 @@
               }
               .sub-title {
                 color: #004034;
-                font-family: "DM Sans";
+                font-family: var(--font-sans);
                 font-size: 15px;
                 font-style: normal;
                 font-weight: 700;
@@ -124,7 +124,7 @@
               border-radius: 4px;
               background: #004034;
               color: #fff;
-              font-family: "Limelight";
+              font-family: var(--font-serif);
               font-size: 13px;
               font-style: normal;
               font-weight: 500;
@@ -150,7 +150,7 @@
                   gap: 12px;
                   .content-data {
                     color: #004034;
-                    font-family: "Limelight";
+                    font-family: var(--font-serif);
                     font-size: 18px;
                     font-style: normal;
                     font-weight: 700;
@@ -169,7 +169,7 @@
                     }
                     .member-nick {
                       color: #004034;
-                      font-family: "Limelight";
+                      font-family: var(--font-serif);
                       font-size: 13px;
                       font-style: normal;
                       font-weight: 400;
@@ -184,7 +184,7 @@
                     }
                     .time-added {
                       color: #6b6b6b;
-                      font-family: "Limelight";
+                      font-family: var(--font-serif);
                       font-size: 12px;
                       font-style: normal;
                       font-weight: 400;
@@ -211,7 +211,7 @@
                     .text {
                       padding-top: 2px;
                       color: #004034;
-                      font-family: "Limelight";
+                      font-family: var(--font-serif);
                       font-size: 11px;
                       font-style: normal;
                       font-weight: 400;
@@ -236,7 +236,7 @@
                 align-self: flex-start;
                 color: #004034;
                 text-align: center;
-                font-family: "Limelight";
+                font-family: var(--font-serif);
                 font-size: 17px;
                 font-style: normal;
                 font-weight: 700;
@@ -252,7 +252,7 @@
                   border: 1px solid #eee;
                   ::placeholder {
                     color: #c0c0c0;
-                    font-family: "Limelight";
+                    font-family: var(--font-serif);
                     font-size: 14px;
                     font-style: normal;
                     font-weight: 500;
@@ -271,7 +271,7 @@
                   border-top: none;
                   p {
                     color: #004034;
-                    font-family: "Limelight";
+                    font-family: var(--font-serif);
                     font-size: 14px;
                     font-style: normal;
                     font-weight: 400;
@@ -284,7 +284,7 @@
                     border-radius: 0;
                     background: #c6d984;
                     color: #004034;
-                    font-family: "Limelight";
+                    font-family: var(--font-serif);
                     font-size: 14px;
                     font-style: normal;
                     font-weight: 400;
@@ -307,7 +307,7 @@
                 padding: 16px 15px;
                 border-bottom: 2px solid #eb6753;
                 color: #004034;
-                font-family: "Limelight";
+                font-family: var(--font-serif);
                 font-size: 14px;
                 font-style: normal;
                 font-weight: 700;
@@ -351,7 +351,7 @@
                     .name-date-column {
                       .name {
                         color: #004034;
-                        font-family: "DM Sans";
+                        font-family: var(--font-sans);
                         font-size: 16px;
                         font-style: normal;
                         font-weight: 700;
@@ -360,7 +360,7 @@
                       }
                       .date {
                         color: #757575;
-                        font-family: "DM Sans";
+                        font-family: var(--font-sans);
                         font-size: 13px;
                         font-style: normal;
                         font-weight: 400;
@@ -379,7 +379,7 @@
                   height: auto;
                   p {
                     color: #000;
-                    font-family: "DM Sans";
+                    font-family: var(--font-sans);
                     font-size: 16px;
                     font-style: normal;
                     font-weight: 400;
@@ -402,7 +402,7 @@
         .similar-articles-title {
           padding-left: 56px;
           color: #000;
-          font-family: "Limelight";
+          font-family: var(--font-serif);
           font-size: 30px;
           font-style: normal;
           font-weight: 600;

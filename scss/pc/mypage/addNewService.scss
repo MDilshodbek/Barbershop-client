@@ -10,7 +10,7 @@
         margin-bottom: 20px;
         .main-title {
           color: #004034;
-          font-family: "Limelight";
+          font-family: var(--font-serif);
           font-size: 30px;
           font-style: normal;
           font-weight: 600;
@@ -34,7 +34,7 @@
           height: 30px;
           border-bottom: 2px solid #181a20;
           color: #181a20;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 14px;
           font-style: normal;
           font-weight: 600;
@@ -42,7 +42,7 @@
         }
         .not-active {
           color: #717171;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 14px;
           font-style: normal;
           font-weight: 600;
@@ -65,7 +65,7 @@
             width: 100%;
             .title {
               color: #181a20;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 14px;
               font-style: normal;
               font-weight: 600;
@@ -82,7 +82,7 @@
               resize: none;
               background: #fff;
               color: #717171;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 14px;
               font-style: normal;
               font-weight: 400;
@@ -100,7 +100,7 @@
               gap: 20px;
               .title {
                 color: #181a20;
-                font-family: "DM Sans";
+                font-family: var(--font-sans);
                 font-size: 14px;
                 font-style: normal;
                 font-weight: 600;
@@ -125,7 +125,7 @@
                 appearance: none;
                 cursor: pointer;
                 color: #717171;
-                font-family: "DM Sans";
+                font-family: var(--font-sans);
                 font-size: 14px;
                 font-style: normal;
                 font-weight: 400;
@@ -153,7 +153,7 @@
           margin-top: 30px;
           margin-bottom: 30px;
           color: #181a20;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 17px;
           font-style: normal;
           font-weight: 600;
@@ -180,7 +180,7 @@
               gap: 5px;
               .drag-title {
                 color: #181a20;
-                font-family: "DM Sans";
+                font-family: var(--font-sans);
                 font-size: 17px;
                 font-style: normal;
                 font-weight: 600;
@@ -188,7 +188,7 @@
               }
               .format-title {
                 color: #181a20;
-                font-family: "DM Sans";
+                font-family: var(--font-sans);
                 font-size: 14px;
                 font-style: normal;
                 font-weight: 400;
@@ -205,7 +205,7 @@
               border: 1px solid #181a20;
               .browse-button-text {
                 color: #181a20;
-                font-family: "DM Sans";
+                font-family: var(--font-sans);
                 font-size: 15px;
                 font-style: normal;
                 font-weight: 600;
@@ -251,7 +251,7 @@
             background: #004034;
             .next-button-text {
               color: #fff;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 15px;
               font-style: normal;
               font-weight: 600;
@@ -270,7 +270,7 @@
             background: #004034;
             .next-button-text {
               color: #fff;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 15px;
               font-style: normal;
               font-weight: 600;

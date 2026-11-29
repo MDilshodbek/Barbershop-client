@@ -310,67 +310,60 @@ const Barber: NextPage<BarbersProps> = (props) => {
               <>
                 {barber.map((barber: Member) => {
                   return (
-                    <Stack key={barber._id} className="barber-info">
-                      <Box className="barber-img">
-                        <Link
-                          href={{
-                            pathname: "/barber/detail",
-                            query: { barberId: barber?._id },
-                          }}
-                        >
-                          <img
-                            src={
-                              barber?.memberImage
-                                ? `${process.env.REACT_APP_API_URL}/${barber?.memberImage}`
-                                : "/logo/defaultUser.svg"
-                            }
-                            alt=""
-                          />
-                        </Link>
-                      </Box>
-                      <Stack className="barber-info-col">
-                        <Link
-                          href={{
-                            pathname: "/barber/detail",
-                            query: { barberId: barber?._id },
-                          }}
-                        >
-                          <Box className="barber-name">
-                            {barber?.memberFullName ?? barber?.memberNick}
-                          </Box>
-                        </Link>
-                        <Stack className="barber-media">
-                          <Box
-                            className="barber-like"
-                            onClick={() => likeMemberHandler(user, barber?._id)}
+                    <Stack key={barber._id} className="barber-card">
+                      <Box className="barber-media">
+                        <Box className="barber-img">
+                          <Link
+                            href={{
+                              pathname: "/barber/detail",
+                              query: { barberId: barber?._id },
+                            }}
                           >
-                            {barber?.meLiked &&
-                            barber?.meLiked[0]?.myFavorite ? (
-                              <FavoriteIcon style={{ color: "red" }} />
-                            ) : (
-                              <FavoriteBorderIcon
-                                style={{ color: "#004034" }}
-                              />
-                            )}
-                            <span>{barber.memberLikes}</span>
-                          </Box>
-                          <Box className="barber-view">
-                            <RemoveRedEyeIcon style={{ color: "#004034" }} />
-                            <span>{barber.memberViews}</span>
-                          </Box>
-                          <Stack className="barber-socialmedia">
-                            <FacebookOutlinedIcon
-                              style={{ color: "#004034", cursor: "pointer" }}
+                            <img
+                              src={
+                                barber?.memberImage
+                                  ? `${process.env.REACT_APP_API_URL}/${barber?.memberImage}`
+                                  : "/logo/defaultUser.svg"
+                              }
+                              alt=""
                             />
-                            <InstagramIcon
-                              style={{ color: "#004034", cursor: "pointer" }}
-                            />
-                            <XIcon
-                              style={{ color: "#004034", cursor: "pointer" }}
-                            />
+                          </Link>
+                        </Box>
+                        <Stack className="barber-info">
+                          <Link
+                            href={{
+                              pathname: "/barber/detail",
+                              query: { barberId: barber?._id },
+                            }}
+                          >
+                            <Box className="barber-name">
+                              {barber?.memberFullName ?? barber?.memberNick}
+                            </Box>
+                          </Link>
+                          <Stack className="barber-meta">
+                            <Box
+                              className="barber-like"
+                              onClick={() => likeMemberHandler(user, barber?._id)}
+                            >
+                              {barber?.meLiked && barber?.meLiked[0]?.myFavorite ? (
+                                <FavoriteIcon style={{ color: "red", fontSize: "16px" }} />
+                              ) : (
+                                <FavoriteBorderIcon style={{ color: "#004034", fontSize: "16px" }} />
+                              )}
+                              <span>{barber.memberLikes}</span>
+                            </Box>
+                            <Stack className="barber-socialmedia">
+                              <FacebookOutlinedIcon style={{ color: "#004034", fontSize: "15px", cursor: "pointer" }} />
+                              <InstagramIcon style={{ color: "#004034", fontSize: "15px", cursor: "pointer" }} />
+                              <XIcon style={{ color: "#004034", fontSize: "15px", cursor: "pointer" }} />
+                            </Stack>
+                            <Box className="barber-view">
+                              <RemoveRedEyeIcon style={{ color: "#004034", fontSize: "15px" }} />
+                              <span>{barber.memberViews}</span>
+                            </Box>
                           </Stack>
                         </Stack>
-                      </Stack>
+                      </Box>
                     </Stack>
                   );
                 })}
@@ -523,82 +516,60 @@ const Barber: NextPage<BarbersProps> = (props) => {
                 <>
                   {barber.map((barber: Member) => {
                     return (
-                      <Stack key={barber._id} className="barber-info">
-                        <Box className="barber-img">
-                          <Link
-                            href={{
-                              pathname: "/barber/detail",
-                              query: { barberId: barber?._id },
-                            }}
-                          >
-                            <img
-                              src={
-                                barber?.memberImage
-                                  ? `${process.env.REACT_APP_API_URL}/${barber?.memberImage}`
-                                  : "/logo/defaultUser.svg"
-                              }
-                              alt=""
-                            />
-                          </Link>
-                        </Box>
-                        <Link
-                          href={{
-                            pathname: "/barber/detail",
-                            query: { barberId: barber?._id },
-                          }}
-                        >
-                          <Box className="barber-name">
-                            {barber?.memberFullName ?? barber?.memberNick}
-                          </Box>
-                        </Link>
-                        <Stack className="barber-media">
-                          <Box
-                            className="barber-like"
-                            onClick={() => likeMemberHandler(user, barber?._id)}
-                          >
-                            {barber?.meLiked &&
-                            barber?.meLiked[0]?.myFavorite ? (
-                              <FavoriteIcon style={{ color: "red" }} />
-                            ) : (
-                              <FavoriteBorderIcon
-                                style={{ color: "#004034" }}
+                      <Stack key={barber._id} className="barber-card">
+                        <Box className="barber-media">
+                          <Box className="barber-img">
+                            <Link
+                              href={{
+                                pathname: "/barber/detail",
+                                query: { barberId: barber?._id },
+                              }}
+                            >
+                              <img
+                                src={
+                                  barber?.memberImage
+                                    ? `${process.env.REACT_APP_API_URL}/${barber?.memberImage}`
+                                    : "/logo/defaultUser.svg"
+                                }
+                                alt=""
                               />
-                            )}
-                            <span>{barber.memberLikes}</span>
+                            </Link>
                           </Box>
-                          <Stack className="barber-socialmedia">
-                            <FacebookOutlinedIcon
-                              style={{
-                                color: "#004034",
-                                fontSize: "20px",
-                                cursor: "pointer",
+                          <Stack className="barber-info">
+                            <Link
+                              href={{
+                                pathname: "/barber/detail",
+                                query: { barberId: barber?._id },
                               }}
-                            />
-                            <InstagramIcon
-                              style={{
-                                color: "#004034",
-                                fontSize: "20px",
-                                cursor: "pointer",
-                              }}
-                            />
-                            <XIcon
-                              style={{
-                                color: "#004034",
-                                fontSize: "20px",
-                                cursor: "pointer",
-                              }}
-                            />
+                            >
+                              <Box className="barber-name">
+                                {barber?.memberFullName ?? barber?.memberNick}
+                              </Box>
+                            </Link>
+                            <Stack className="barber-meta">
+                              <Box
+                                className="barber-like"
+                                onClick={() => likeMemberHandler(user, barber?._id)}
+                              >
+                                {barber?.meLiked && barber?.meLiked[0]?.myFavorite ? (
+                                  <FavoriteIcon style={{ color: "red" }} />
+                                ) : (
+                                  <FavoriteBorderIcon style={{ color: "#004034" }} />
+                                )}
+                                <span>{barber.memberLikes}</span>
+                              </Box>
+                              <Stack className="barber-socialmedia">
+                                <FacebookOutlinedIcon style={{ color: "#004034", fontSize: "20px", cursor: "pointer" }} />
+                                <InstagramIcon style={{ color: "#004034", fontSize: "20px", cursor: "pointer" }} />
+                                <XIcon style={{ color: "#004034", fontSize: "20px", cursor: "pointer" }} />
+                              </Stack>
+                              <Box className="barber-view">
+                                <RemoveRedEyeIcon style={{ color: "#004034", fontSize: "20px" }} />
+                                <span>{barber.memberViews}</span>
+                              </Box>
+                            </Stack>
                           </Stack>
-                          <Box className="barber-view">
-                            <RemoveRedEyeIcon
-                              style={{
-                                color: "#004034",
-                                fontSize: "20px",
-                              }}
-                            />
-                            <span>{barber.memberViews}</span>
-                          </Box>
-                        </Stack>
+                        </Box>
                       </Stack>
                     );
                   })}

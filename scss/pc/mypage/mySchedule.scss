@@ -16,7 +16,7 @@
         justify-content: space-between;
         .title {
           font-size: 32px;
-          font-family: "Limelight";
+          font-family: var(--font-serif);
           font-weight: 900;
           color: #004034;
         }
@@ -28,7 +28,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: "DM Sans";
+            font-family: var(--font-sans);
             font-size: 14px;
             font-weight: 700;
             border: 1px solid #c6d984;
@@ -38,7 +38,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: "DM Sans";
+            font-family: var(--font-sans);
             font-size: 14px;
             font-weight: 700;
             border: 1px solid #004034;

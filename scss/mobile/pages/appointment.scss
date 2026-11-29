@@ -6,7 +6,7 @@
 
 		.hero-title {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 26px;
 			text-align: center;
 			margin-bottom: 16px;
@@ -26,7 +26,7 @@
 
 		.appoint-title {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 22px;
 			line-height: 26px;
 			text-align: center;
@@ -34,7 +34,7 @@
 
 		.appoint-subtitle {
 			color: #7c887f;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 13px;
 			line-height: 19px;
 			text-align: center;
@@ -69,7 +69,7 @@
 
 		.step-title {
 			color: #004034;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 13px;
 			font-weight: 700;
 			text-transform: uppercase;
@@ -87,7 +87,7 @@
 			}
 
 			input {
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 14px;
 				color: #004034;
 			}
@@ -102,7 +102,7 @@
 			.time-chip {
 				border-radius: 999px;
 				text-transform: none;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 700;
 				padding: 8px 4px;
@@ -129,7 +129,7 @@
 		}
 
 		.notes-input textarea {
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 14px;
 			color: #004034;
 		}
@@ -150,7 +150,7 @@
 
 			.total-label {
 				color: #7c887f;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 13px;
 				font-weight: 700;
 				text-transform: uppercase;
@@ -158,7 +158,7 @@
 
 			.total-value {
 				color: #004034;
-				font-family: 'Limelight', serif;
+				font-family: var(--font-serif);
 				font-size: 22px;
 			}
 		}
@@ -169,7 +169,7 @@
 			border-radius: 999px;
 			background: #004034 !important;
 			color: #ffffff !important;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-weight: 700;
 			font-size: 14px;
 

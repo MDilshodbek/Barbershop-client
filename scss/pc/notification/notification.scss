@@ -4,7 +4,7 @@
   .hero-title {
     position: absolute;
     color: #fff;
-    font-family: "Limelight";
+    font-family: var(--font-serif);
     font-size: 80px;
     font-style: normal;
     font-weight: 400;
@@ -24,7 +24,7 @@
         margin-top: 80px;
         .title {
           color: #004034;
-          font-family: "Limelight";
+          font-family: var(--font-serif);
           font-size: 28px;
           font-style: normal;
           font-weight: 900;
@@ -38,7 +38,7 @@
           border: 1px solid #c6d984;
           border-radius: 25px;
           color: #c6d984;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 18px;
           font-style: normal;
           font-weight: 700;
@@ -58,7 +58,7 @@
           justify-content: space-between;
           span {
             color: #181a20;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 14px;
             font-style: normal;
             font-weight: 400;
@@ -83,7 +83,7 @@
               margin-left: 18px;
               width: 39px;
               color: #181a20;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 14px;
               font-style: normal;
               font-weight: 400;
@@ -92,7 +92,7 @@
             .notice-title {
               width: 1060px;
               color: #004034;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 16px;
               font-style: normal;
               font-weight: 400;
@@ -100,7 +100,7 @@
             }
             .notice-date {
               color: #181a20;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 14px;
               font-style: normal;
               font-weight: 400;
@@ -140,7 +140,7 @@
       margin-top: 10px;
         margin-bottom: 40px;
         color: #004034;
-        font-family: "DM Sans";
+        font-family: var(--font-sans);
         font-size: 24px;
         font-style: normal;
         font-weight: 700;

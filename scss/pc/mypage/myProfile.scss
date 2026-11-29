@@ -19,7 +19,7 @@
           gap: 23px;
           .title {
             color: #181a20;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 17px;
             font-style: normal;
             font-weight: 600;
@@ -65,7 +65,7 @@
                 border: 1px solid #181a20;
                 p {
                   color: #181a20;
-                  font-family: "DM Sans";
+                  font-family: var(--font-sans);
                   font-size: 18px;
                   font-style: normal;
                   font-weight: 700;
@@ -74,7 +74,7 @@
               }
               .upload-text {
                 color: #181a20;
-                font-family: "DM Sans";
+                font-family: var(--font-sans);
                 font-size: 12px;
                 font-style: normal;
                 font-weight: 700;
@@ -94,7 +94,7 @@
             gap: 10px;
             .title {
               color: #181a20;
-              font-family: "Limelight";
+              font-family: var(--font-serif);
               font-size: 12px;
               font-style: normal;
               font-weight: 600;
@@ -108,7 +108,7 @@
               border: 1px solid #ddd;
               ::placeholder {
                 color: #717171;
-                font-family: "Limelight";
+                font-family: var(--font-serif);
                 font-size: 12px;
                 font-style: normal;
                 font-weight: 400;
@@ -121,7 +121,7 @@
           gap: 10px;
           .title {
             color: #181a20;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 12px;
             font-style: normal;
             font-weight: 600;
@@ -135,7 +135,7 @@
             border: 1px solid #ddd;
             ::placeholder {
               color: #717171;
-              font-family: "Limelight";
+              font-family: var(--font-serif);
               font-size: 12px;
               font-style: normal;
               font-weight: 400;
@@ -147,7 +147,7 @@
           gap: 10px;
           .title {
             color: #181a20;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 12px;
             font-style: normal;
             font-weight: 600;
@@ -159,7 +159,7 @@
             border-radius: 8px;
             border: 1px solid #ddd;
             color: #717171;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 12px;
             font-style: normal;
             font-weight: 400;
@@ -178,7 +178,7 @@
             background-color: #004034;
             p {
               color: #fff;
-              font-family: "Limelight";
+              font-family: var(--font-serif);
               font-size: 13px;
               font-style: normal;
               font-weight: 600;
@@ -202,7 +202,7 @@
           gap: 20px;
           .title {
             color: #181a20;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 15px;
             font-style: normal;
             font-weight: 600;
@@ -212,7 +212,7 @@
             gap: 10px;
             .title {
               color: #181a20;
-              font-family: "Limelight";
+              font-family: var(--font-serif);
               font-size: 12px;
               font-style: normal;
               font-weight: 600;
@@ -227,7 +227,7 @@
               border: 1px solid #ddd;
               ::placeholder {
                 color: #717171;
-                font-family: "Limelight";
+                font-family: var(--font-serif);
                 font-size: 12px;
                 font-style: normal;
                 font-weight: 400;
@@ -245,7 +245,7 @@
             gap: 10px;
             .title {
               color: #181a20;
-              font-family: "Limelight";
+              font-family: var(--font-serif);
               font-size: 12px;
               font-style: normal;
               font-weight: 600;
@@ -259,7 +259,7 @@
               border: 1px solid #ddd;
               ::placeholder {
                 color: #717171;
-                font-family: "Limelight";
+                font-family: var(--font-serif);
                 font-size: 12px;
                 font-style: normal;
                 font-weight: 400;
@@ -281,7 +281,7 @@
           background-color: #000000;
           p {
             color: #fff;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 13px;
             font-style: normal;
             font-weight: 600;

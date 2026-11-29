@@ -7,7 +7,7 @@
     .hero-title {
       position: absolute;
       color: #fff;
-      font-family: "Limelight";
+      font-family: var(--font-serif);
       font-size: 80px;
       font-style: normal;
       font-weight: 400;
@@ -28,7 +28,7 @@
           align-items: center;
           span {
             color: #004034;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 35px;
             font-style: normal;
             font-weight: 700;
@@ -57,7 +57,7 @@
               align-items: center;
               color: #c6d984;
               text-align: center;
-              font-family: "DM Sans";
+              font-family: var(--font-sans);
               font-size: 18px;
               font-style: normal;
               font-weight: 700;

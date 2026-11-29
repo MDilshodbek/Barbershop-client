@@ -104,19 +104,21 @@ const CommunityCard = (props: CommunityCardProps) => {
             {boardArticle.articleCategory}
           </Box>
         </Stack>
-        <Stack className="journal-title">{boardArticle.articleTitle}</Stack>
         <Stack className="journal-info">
-          <Stack className="journal-date">
-            <CalendarMonthIcon />
-            <span>{new Date(boardArticle.createdAt).toLocaleDateString()}</span>
-          </Stack>
-          <Stack className="journal-comment">
-            <CommentIcon />
-            <span>{boardArticle.articleComments}</span>
-          </Stack>
-          <Stack className="journal-view">
-            <VisibilityIcon />
-            <span>{boardArticle.articleViews}</span>
+          <Stack className="journal-title">{boardArticle.articleTitle}</Stack>
+          <Stack className="journal-meta">
+            <Stack className="journal-date">
+              <CalendarMonthIcon />
+              <span>{new Date(boardArticle.createdAt).toLocaleDateString()}</span>
+            </Stack>
+            <Stack className="journal-comment">
+              <CommentIcon />
+              <span>{boardArticle.articleComments}</span>
+            </Stack>
+            <Stack className="journal-view">
+              <VisibilityIcon />
+              <span>{boardArticle.articleViews}</span>
+            </Stack>
           </Stack>
         </Stack>
       </Stack>

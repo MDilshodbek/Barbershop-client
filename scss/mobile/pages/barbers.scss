@@ -46,7 +46,7 @@
 
 	.barber-name {
 		color: #004034;
-		font-family: 'Limelight', serif;
+		font-family: var(--font-serif);
 		font-size: 17px;
 		line-height: 20px;
 		overflow: hidden;
@@ -68,7 +68,7 @@
 		display: flex;
 		align-items: center;
 		gap: 4px;
-		font-family: 'DM Sans';
+		font-family: var(--font-sans);
 		font-size: 12px;
 		font-weight: 700;
 		color: #004034;
@@ -91,13 +91,14 @@
 
 	.barber-page-mobile {
 		padding: 24px $mobile-side-padding 40px $mobile-side-padding;
+		background: #f7f7f4;
 		display: flex;
 		flex-direction: column;
 		gap: 18px;
 
 		.hero-title {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 28px;
 			line-height: 32px;
 			text-align: center;
@@ -112,7 +113,7 @@
 		.barber-main-title {
 			text-align: center;
 			color: #7c887f;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 14px;
 			font-weight: 600;
 		}
@@ -136,7 +137,7 @@
 
 			input {
 				padding: 11px 4px;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 14px;
 				color: #004034;
 			}
@@ -155,14 +156,14 @@
 
 			span {
 				color: #7c887f;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 13px;
 				font-weight: 600;
 			}
 
 			button {
 				color: #004034;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-weight: 700;
 				font-size: 13px;
 				text-transform: none;
@@ -180,12 +181,88 @@
 			align-items: center;
 			justify-content: center;
 			color: #004034;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 14px;
 			font-weight: 600;
 			border: 1px dashed #e3ead9;
 			border-radius: 14px;
 			background: #f9fbf6;
+		}
+
+		// Comment: barber list cards: rounded photo with the info card floating over its bottom
+		// (same design as the homepage). Scoped to this page so the shared row styles above
+		// (.barber-info / .barber-img / .barber-media / .barber-name, also used by MyFavorites) stay untouched.
+		.barber-box {
+			gap: 16px;
+		}
+
+		.barber-card {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.barber-card .barber-media {
+			position: relative;
+			display: block;
+			margin: 0;
+			width: 100%;
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: 0 14px 28px rgba(0, 64, 52, 0.1);
+		}
+
+		.barber-card .barber-img {
+			width: 100%;
+			height: 240px;
+			border-radius: 0;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: top;
+				display: block;
+			}
+		}
+
+		.barber-card .barber-info {
+			position: absolute;
+			left: 12px;
+			right: 12px;
+			bottom: 12px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 4px;
+			padding: 10px 14px;
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(6px);
+			-webkit-backdrop-filter: blur(6px);
+			border: 0;
+			border-radius: 16px;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+			transition: background-color 0.3s ease, transform 0.3s ease;
+		}
+
+		.barber-card .barber-name {
+			font-size: 15px;
+			line-height: 18px;
+			text-align: center;
+			max-width: 100%;
+		}
+
+		.barber-card .barber-meta {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: center;
+			width: 100%;
+		}
+
+		// Comment: a tap gives the same light-green info card as the desktop hover
+		.barber-card:active .barber-info {
+			background-color: rgba(198, 217, 132, 1);
 		}
 
 		.pagination {
@@ -197,7 +274,7 @@
 
 			span {
 				color: #7c887f;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 600;
 			}

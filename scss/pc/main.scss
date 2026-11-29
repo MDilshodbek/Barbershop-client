@@ -1,4 +1,5 @@
 @import "/scss/pc/homepage/homepage";
+@import "/scss/pc/homepage/hero";
 @import "/scss/pc/ourServices/service";
 @import "/scss/pc/barbers/barbers";
 @import "/scss/pc/appointment/appointment";
@@ -36,8 +37,13 @@
       flex-direction: row;
       box-sizing: border-box;
       align-items: center;
-      &.transparent {
-        background-color: rgba(255, 255, 255, 0.9);
+      // Comment: off-white over the hero, turns white with a soft shadow once the page scrolls
+      background-color: rgba(247, 247, 244, 0.92);
+      backdrop-filter: blur(8px);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      &.scrolled {
+        background-color: #fff;
+        box-shadow: 0 6px 24px rgba(15, 61, 46, 0.08);
       }
       .container {
         flex-direction: row;
@@ -56,7 +62,7 @@
           h1 {
             color: #004034;
             text-align: center;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 25px;
             font-style: normal;
             font-weight: 400;
@@ -72,19 +78,37 @@
           justify-content: space-between;
           gap: 20px;
           .chosen-link {
-            color: #313e3b;
+            position: relative;
+            color: #0f3d2e;
             text-align: center;
-            font-family: "DM Sans";
-            font-size: 14px;
+            font-family: var(--font-sans);
+            font-size: 14.5px;
             font-style: normal;
             font-weight: 500;
             line-height: 20px;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
             cursor: pointer;
-            padding-bottom: 5px;
-            border-bottom: 2px solid transparent;
-            &:hover {
-              border-bottom-color: #004034;
+            padding-bottom: 6px;
+            transition: color 0.2s ease;
+            &::after {
+              content: "";
+              position: absolute;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              height: 2px;
+              border-radius: 2px;
+              background: #2e8b3d;
+              transform: scaleX(0);
+              transition: transform 0.25s ease;
+            }
+            &:hover,
+            &.active {
+              color: #2e8b3d;
+              &::after {
+                transform: scaleX(1);
+              }
             }
           }
         }
@@ -94,14 +118,30 @@
           flex-direction: row;
           justify-content: flex-end;
           .join-box {
-            width: 184px;
-            height: 47px;
             display: flex;
             align-items: center;
-            justify-content: space-evenly;
-            border-radius: 60px;
-            background: #c6d984;
+            gap: 8px;
+            height: 44px;
+            padding: 0 20px 0 16px;
+            border-radius: 999px;
+            background: #e6f0e8;
+            color: #0f3d2e;
             cursor: pointer;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            svg {
+              font-size: 22px;
+              color: #0f3d2e;
+            }
+            span {
+              color: #0f3d2e;
+              font-size: 14px;
+              font-weight: 600;
+              white-space: nowrap;
+            }
+            &:hover {
+              background: #d6e7da;
+              box-shadow: 0 6px 16px rgba(15, 61, 46, 0.1);
+            }
           }
           .login-user {
             img {
@@ -164,7 +204,7 @@
           h1 {
             color: #fff;
             text-align: center;
-            font-family: Limelight;
+            font-family: var(--font-serif);
             font-size: 25px;
             font-style: normal;
             font-weight: 400;
@@ -182,7 +222,7 @@
           .chosen-link-basic {
             color: #fff;
             text-align: center;
-            font-family: "DM Sans";
+            font-family: var(--font-sans);
             font-size: 14px;
             font-style: normal;
             font-weight: 500;
@@ -250,77 +290,6 @@
       }
     }
   }
-  .header-main {
-    position: relative;
-    width: 100%;
-    height: 695px;
-    margin-top: 90px;
-    .container {
-      position: relative;
-      // margin-top: 90px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      // Comment: full container width, so the heading starts at the logo/image left edge
-      // and the button ends at their right edge
-      .hero-top {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        width: 100%;
-        margin-top: 5px;
-        height: 180px;
-        align-items: center;
-        gap: 40px;
-        .hero-slogan {
-          flex: 0 1 770px;
-          min-width: 0;
-          h1 {
-            color: #004034;
-            font-family: Limelight;
-            font-size: 38px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 66px;
-          }
-        }
-        .hero-action {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: flex-end;
-          flex-shrink: 0;
-          height: 140px;
-          .hero-butt {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 242px;
-            height: 49px;
-            flex-shrink: 0;
-            border-radius: 25px;
-            background: #004034;
-            p {
-              color: #fff;
-              font-family: "DM Sans";
-              font-size: 15px;
-              font-style: normal;
-              font-weight: 700;
-              line-height: 20px;
-              text-transform: uppercase;
-            }
-          }
-        }
-      }
-      .hero-bottom {
-        width: 100%;
-        margin-top: 10px;
-        img {
-          width: 100%;
-        }
-      }
-    }
-  }
   .header-basic {
     position: relative;
     width: 100%;
@@ -350,7 +319,7 @@
         .signup {
           h1 {
             color: #fff;
-            font-family: "Limelight";
+            font-family: var(--font-serif);
             font-size: 26px;
             font-style: normal;
             font-weight: 400;
@@ -419,7 +388,7 @@
           align-items: center;
           color: #efefef;
           text-align: center;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 15px;
           font-style: normal;
           font-weight: 700;
@@ -439,7 +408,7 @@
         flex-direction: column;
         gap: 15px;
         color: #fff;
-        font-family: "DM Sans";
+        font-family: var(--font-sans);
         font-size: 16px;
         font-style: normal;
         font-weight: 400;
@@ -449,7 +418,7 @@
   }
   span {
     // color: #004034;
-    font-family: "DM Sans";
+    font-family: var(--font-sans);
     font-weight: 700;
   }
 }

@@ -179,7 +179,7 @@
           min-width: 0;
         }
         .chat-title {
-          font-family: "Limelight";
+          font-family: var(--font-serif);
           font-size: 22px;
           line-height: 26px;
         }
@@ -210,7 +210,7 @@
           display: flex;
           align-items: center;
           gap: 6px;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 13px;
           line-height: 18px;
           color: #5f6f6b;
@@ -261,7 +261,7 @@
           .member-nick {
             color: #004034;
             font-weight: 700;
-            font-family: "DM Sans";
+            font-family: var(--font-sans);
             font-style: normal;
           }
           .msg-left {
@@ -349,7 +349,7 @@
           right: 14px;
           transform: translateY(-50%);
           pointer-events: none;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 11px;
           line-height: 14px;
           color: #8a9a96;
@@ -364,7 +364,7 @@
         // Comment: hint line only takes space while it has text
         .chat-meta {
           padding: 0 12px;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-size: 12px;
           line-height: 16px;
           .chat-hint {
@@ -389,7 +389,7 @@
           border-radius: 28px;
           border: none;
           outline-color: #004034;
-          font-family: "DM Sans";
+          font-family: var(--font-sans);
           font-style: normal;
           font-weight: 400;
           font-size: 16px;
@@ -628,6 +628,6 @@
 // Comment: desktop chat text gets DM Sans bold from the global "#pc-wrap span" rule (pc/main.scss);
 // mirror it on mobile so the widget looks the same on both layouts
 #mobile-wrap .chatting span {
-  font-family: "DM Sans";
+  font-family: var(--font-sans);
   font-weight: 700;
 }

@@ -1,4 +1,7 @@
 export default {
+	// Comment: MUI components (Typography, Button, inputs...) use the project's sans stack.
+	// The actual font list lives in scss/variables.scss (--font-sans), so change it there.
+	fontFamily: 'var(--font-sans)',
 	h1: {
 		fontSize: 36,
 		fontWeight: 700,

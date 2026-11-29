@@ -1,8 +1,21 @@
 /** VARIABLES **/
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Limelight&display=block');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=block');
 
-$font: 'Limelight', sans-serif;
-$fontSecondary: 'DM Sans', sans-serif;
+/** FONTS — the ONE place to change the project's fonts **/
+// Serif: headings, titles, logo-style text. Sans: body text, nav, buttons, forms.
+$font-serif: 'DM Serif Display', 'Playfair Display', Georgia, serif;
+$font-sans: 'DM Sans', 'Inter', sans-serif;
+
+// Comment: exposed as CSS custom properties so EVERY stylesheet (pc, mobile, components) can use
+// var(--font-serif) / var(--font-sans) without importing this file.
+:root {
+	--font-serif: #{$font-serif};
+	--font-sans: #{$font-sans};
+}
+
+// Comment: legacy names kept so older files that use $font / $fontSecondary still compile
+$font: $font-serif;
+$fontSecondary: $font-sans;
 
 /** MOBILE LAYOUT **/
 // Canonical side padding for every mobile page/section so cards and text

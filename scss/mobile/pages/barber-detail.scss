@@ -7,7 +7,7 @@
 
 		.hero-title {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 26px;
 			text-align: center;
 		}
@@ -57,7 +57,7 @@
 
 		.barber-name {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 22px;
 		}
 
@@ -69,14 +69,14 @@
 
 			.barber-level1 {
 				color: #7c887f;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 700;
 			}
 
 			.barber-level2 {
 				color: #004034;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 700;
 			}
@@ -84,7 +84,7 @@
 
 		.barber-desc {
 			color: #4b564f;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 13px;
 			line-height: 19px;
 			padding: 0 6px;
@@ -107,7 +107,7 @@
 
 			.view-cnt {
 				color: #004034;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 13px;
 				font-weight: 700;
 			}
@@ -138,7 +138,7 @@
 			border-radius: 999px;
 			background: #c6d984 !important;
 			color: #004034 !important;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-weight: 700;
 			text-transform: none;
 
@@ -163,7 +163,7 @@
 				flex: 0 0 auto;
 				padding: 9px 14px;
 				border-radius: 999px;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 700;
 				text-transform: none;
@@ -199,13 +199,13 @@
 			span {
 				display: block;
 				color: #004034;
-				font-family: 'Limelight', serif;
+				font-family: var(--font-serif);
 				font-size: 22px;
 			}
 
 			p {
 				color: #7c887f;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 13px;
 				margin-top: 2px;
 			}
@@ -221,7 +221,7 @@
 				align-items: center;
 				gap: 6px;
 				color: #004034;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-weight: 700;
 				font-size: 13px;
 
@@ -250,13 +250,13 @@
 
 			.main-title {
 				color: #004034;
-				font-family: 'Limelight', serif;
+				font-family: var(--font-serif);
 				font-size: 18px;
 			}
 
 			.review-title {
 				color: #7c887f;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 700;
 				text-transform: uppercase;
@@ -270,7 +270,7 @@
 
 				.rating-value {
 					color: #004034;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-size: 13px;
 					font-weight: 700;
 				}
@@ -283,7 +283,7 @@
 				border: 1px solid #e3ead9;
 				background: #f9fbf6;
 				padding: 12px;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 13px;
 				color: #14231d;
 				resize: vertical;
@@ -303,7 +303,7 @@
 
 				.title {
 					color: #ffffff;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-weight: 700;
 					font-size: 14px;
 					text-transform: none;

@@ -41,7 +41,6 @@ const Top = () => {
   );
   const logoutOpen = Boolean(logoutAnchor);
   const [colorChange, setColorChange] = useState(false);
-  const [bgColor, setBgColor] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [mobileLangOpen, setMobileLangOpen] = useState<boolean>(false);
   const mobileLangRef = useRef<HTMLDivElement>(null);
@@ -168,17 +167,19 @@ const Top = () => {
     },
   }));
 
-  const changeNavbarColor = () => {
-    if (window.scrollY >= 50) {
-      setColorChange(true);
-    } else {
-      setColorChange(false);
-    }
-  };
+  useEffect(() => {
+    const changeNavbarColor = () => setColorChange(window.scrollY >= 20);
+    changeNavbarColor();
+    window.addEventListener("scroll", changeNavbarColor, { passive: true });
+    return () => window.removeEventListener("scroll", changeNavbarColor);
+  }, []);
 
-  if (typeof window !== "undefined") {
-    window.addEventListener("scroll", changeNavbarColor);
-  }
+  const linkClass = (href: string) =>
+    `chosen-link ${
+      (href === "/" ? router.pathname === "/" : router.pathname.startsWith(href))
+        ? "active"
+        : ""
+    }`;
 
   if (device === "mobile") {
     const mobileNavLinks = [
@@ -370,9 +371,7 @@ const Top = () => {
   } else {
     return (
       <Stack
-        className={`navbar ${colorChange ? "transparent" : ""} ${
-          bgColor ? "transparent" : ""
-        }`}
+        className={`navbar ${colorChange ? "scrolled" : ""}`}
       >
         <Stack className="container">
           <Box className="logo-box">
@@ -385,27 +384,27 @@ const Top = () => {
           </Box>
           <Box className="router-box">
             <Link href="/">
-              <div className="chosen-link">{t("Home")}</div>
+              <div className={linkClass("/")}>{t("Home")}</div>
             </Link>
             <Link href="/service">
-              <div className="chosen-link">{t("Service")}</div>
+              <div className={linkClass("/service")}>{t("Service")}</div>
             </Link>
             <Link href="/barber">
-              <div className="chosen-link">{t("Barbers")}</div>
+              <div className={linkClass("/barber")}>{t("Barbers")}</div>
             </Link>
             <Link href="/appointment">
-              <div className="chosen-link">{t("Appointment")}</div>
+              <div className={linkClass("/appointment")}>{t("Appointment")}</div>
             </Link>
             <Link href="/community">
-              <div className="chosen-link">{t("Community")}</div>
+              <div className={linkClass("/community")}>{t("Community")}</div>
             </Link>
             {user?._id && (
               <Link href={"/mypage"}>
-                <div className="chosen-link">{t("My Page")}</div>
+                <div className={linkClass("/mypage")}>{t("My Page")}</div>
               </Link>
             )}
             <Link href="/faq">
-              <div className="chosen-link">{t("FAQ")}</div>
+              <div className={linkClass("/faq")}>{t("FAQ")}</div>
             </Link>
           </Box>
           <Box className="user-box">
@@ -446,8 +445,8 @@ const Top = () => {
             ) : (
               <Link href={"/account"}>
                 <div className={"join-box"}>
-                  <AccountCircleOutlinedIcon style={{ color: "#004034" }} />
-                  <span style={{ color: "#004034" }}>
+                  <AccountCircleOutlinedIcon />
+                  <span>
                     {t("Login")} / {t("Register")}
                   </span>
                 </div>

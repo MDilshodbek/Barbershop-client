@@ -1,23 +1,30 @@
+// Comment: shared article card (CommunityCard.tsx: community page, member articles, my articles).
+// Rounded photo + floating info card (title + .journal-meta); translateY(-50%) makes exactly HALF
+// of the info card overlap the photo. Same design as the homepage journal cards.
 .journal-card {
   display: flex;
   flex-direction: column;
-  height: 500px;
+  height: auto;
   width: 420px;
+  padding: 10px; // same footprint as the old 10px transparent border, so list layouts are unchanged
+  border: 0;
   background: transparent;
-  border: 10px solid transparent;
-  &:hover {
-    border-color: rgba(198, 217, 132, 1);
-    background: rgba(198, 217, 132, 1);
-  }
+  cursor: pointer;
+
+  // Comment: rounded photo wrapper; overflow clips the image (and its hover zoom) to the corners
   .journal-category {
     position: relative;
-    display: flex;
-    height: 420px;
-    width: auto;
+    display: block;
+    height: auto;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
     .journal-images {
+      display: block;
       width: 100%;
       height: 366px;
       object-fit: cover;
+      transition: transform 0.5s ease;
     }
     .journal-category-title {
       position: absolute;
@@ -27,7 +34,7 @@
       background-color: rgba(242, 205, 92, 1);
       color: #004034;
       text-align: center;
-      font-family: "DM Sans";
+      font-family: var(--font-sans);
       font-size: 15px;
       font-style: normal;
       font-weight: 700;
@@ -37,34 +44,60 @@
       align-items: center;
       top: 20px;
       left: 20px;
+      border-radius: 10px;
     }
   }
+
+  // Comment: floating info card; half of it overlaps the photo
+  .journal-info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 12px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-50%);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
   .journal-title {
     color: #004034;
-    font-family: "Limelight";
-    font-size: 26px;
+    font-family: var(--font-serif);
+    font-size: 24px;
     font-style: normal;
     font-weight: 400;
-    line-height: 30px; /* 115.385% */
-    margin-top: 15px;
+    line-height: 28px;
+    margin-top: 0;
   }
-  .journal-info {
+
+  .journal-meta {
     display: flex;
     flex-direction: row;
-    margin-top: 15px;
     justify-content: flex-start;
     gap: 20px;
-    .journal-date {
-      display: flex;
-      flex-direction: row;
-    }
-    .journal-comment {
-      display: flex;
-      flex-direction: row;
-    }
+    .journal-date,
+    .journal-comment,
     .journal-view {
       display: flex;
       flex-direction: row;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
+  // Comment: hover: ONLY the info card changes colour (same light green as before); photo zooms slightly
+  &:hover {
+    .journal-info {
+      background-color: rgba(198, 217, 132, 1);
+    }
+    .journal-images {
+      transform: scale(1.04);
     }
   }
 }

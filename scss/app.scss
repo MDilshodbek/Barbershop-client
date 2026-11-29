@@ -1,6 +1,19 @@
 @import 'variables.scss';
 @import 'reset.scss';
 
+/** BASE FONT: sans for everything by default; headings opt into var(--font-serif) **/
+body {
+	font-family: var(--font-sans);
+}
+
+// Comment: browsers don't let form controls inherit the page font by default (they fall back to Arial)
+button,
+input,
+select,
+textarea {
+	font-family: inherit;
+}
+
 /** VERSION: PC **/
 #pc-wrap {
 	width: 100%;

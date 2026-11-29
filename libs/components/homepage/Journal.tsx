@@ -69,23 +69,25 @@ const Journal = (props: NewArticlesProps) => {
                         {article.articleCategory}
                       </Box>
                     </Stack>
-                    <Stack className="journal-title">
-                      <Link href="/community">{article.articleTitle}</Link>
-                    </Stack>
                     <Stack className="journal-info">
-                      <Stack className="journal-date">
-                        <CalendarMonthIcon />
-                        <span>
-                          {new Date(article.createdAt).toLocaleDateString()}
-                        </span>
+                      <Stack className="journal-title">
+                        <Link href="/community">{article.articleTitle}</Link>
                       </Stack>
-                      <Stack className="journal-comment">
-                        <CommentIcon />
-                        <span>{article.articleComments}</span>
-                      </Stack>
-                      <Stack className="journal-view">
-                        <VisibilityIcon />
-                        <span>{article.articleViews}</span>
+                      <Stack className="journal-meta">
+                        <Stack className="journal-date">
+                          <CalendarMonthIcon />
+                          <span>
+                            {new Date(article.createdAt).toLocaleDateString()}
+                          </span>
+                        </Stack>
+                        <Stack className="journal-comment">
+                          <CommentIcon />
+                          <span>{article.articleComments}</span>
+                        </Stack>
+                        <Stack className="journal-view">
+                          <VisibilityIcon />
+                          <span>{article.articleViews}</span>
+                        </Stack>
                       </Stack>
                     </Stack>
                   </Stack>
@@ -128,23 +130,25 @@ const Journal = (props: NewArticlesProps) => {
                         {article.articleCategory}
                       </Box>
                     </Stack>
-                    <Stack className="journal-title">
-                      <Link href="/community">{article.articleTitle}</Link>
-                    </Stack>
                     <Stack className="journal-info">
-                      <Stack className="journal-date">
-                        <CalendarMonthIcon />
-                        <span>
-                          {new Date(article.createdAt).toLocaleDateString()}
-                        </span>
+                      <Stack className="journal-title">
+                        <Link href="/community">{article.articleTitle}</Link>
                       </Stack>
-                      <Stack className="journal-comment">
-                        <CommentIcon />
-                        <span>{article.articleComments}</span>
-                      </Stack>
-                      <Stack className="journal-view">
-                        <VisibilityIcon />
-                        <span>{article.articleViews}</span>
+                      <Stack className="journal-meta">
+                        <Stack className="journal-date">
+                          <CalendarMonthIcon />
+                          <span>
+                            {new Date(article.createdAt).toLocaleDateString()}
+                          </span>
+                        </Stack>
+                        <Stack className="journal-comment">
+                          <CommentIcon />
+                          <span>{article.articleComments}</span>
+                        </Stack>
+                        <Stack className="journal-view">
+                          <VisibilityIcon />
+                          <span>{article.articleViews}</span>
+                        </Stack>
                       </Stack>
                     </Stack>
                   </Stack>

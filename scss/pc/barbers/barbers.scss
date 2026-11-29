@@ -1,10 +1,11 @@
 #pc-wrap {
 	display: flex;
 	.barber-page {
+		background: #f7f7f4;
 		.hero-title {
 			position: absolute;
 			color: #fff;
-			font-family: 'Limelight';
+			font-family: var(--font-serif);
 			font-size: 80px;
 			font-style: normal;
 			font-weight: 400;
@@ -18,7 +19,7 @@
 				padding-bottom: 50px;
 				.barber-main-title {
 					color: #004034;
-					font-family: 'Limelight';
+					font-family: var(--font-serif);
 					font-size: 48px;
 					font-style: normal;
 					font-weight: 400;
@@ -43,7 +44,7 @@
 							// border: 1px solid #ddd;
 							background: #fff;
 							color: #717171;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 14px;
 							font-style: normal;
 							font-weight: 400;
@@ -73,12 +74,12 @@
 						flex-direction: row;
 						align-items: center;
 						span {
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 						}
 						button {
 							margin-left: 10px;
 							color: #004034;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 14px;
 							font-style: normal;
 							font-weight: bold;
@@ -102,50 +103,72 @@
 						justify-content: center;
 						align-items: center;
 					}
-					.barber-info {
+					.barber-card {
 						display: flex;
 						flex-direction: column;
-						justify-content: space-between;
 						align-items: center;
-						background: transparent;
 						width: 430px;
+						padding: 5px; // same footprint as the old 5px transparent border, so the grid and gaps are unchanged
+						cursor: pointer;
 
-						border: 5px solid transparent;
-						&:hover {
-							border-color: rgba(198, 217, 132, 1);
-							background: rgba(198, 217, 132, 1);
+						// Comment: rounded photo wrapper; overflow clips the image (and its hover zoom) to the corners
+						.barber-media {
+							position: relative;
+							border-radius: 20px;
+							overflow: hidden;
 						}
+
 						.barber-img {
 							cursor: pointer;
 							img {
+								display: block;
 								width: 420px;
 								height: 470px;
 								object-fit: cover;
+								transition: transform 0.5s ease;
 							}
 						}
+
+						// Comment: floating info card, kept inside the bottom of the photo
+						.barber-info {
+							position: absolute;
+							left: 12px;
+							right: 12px;
+							bottom: 12px;
+							display: flex;
+							flex-direction: column;
+							align-items: center;
+							padding: 14px 18px;
+							background: rgba(255, 255, 255, 0.95);
+							backdrop-filter: blur(6px);
+							-webkit-backdrop-filter: blur(6px);
+							border-radius: 16px;
+							box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+							transition: background-color 0.3s ease, transform 0.3s ease;
+						}
+
 						.barber-name {
 							color: #004034;
-							font-family: 'Limelight';
+							font-family: var(--font-serif);
 							font-size: 26px;
 							font-style: normal;
 							font-weight: 400;
 							line-height: 30px;
-							margin-top: 20px;
+							text-align: center;
 							cursor: pointer;
 						}
-						.barber-media {
+
+						.barber-meta {
 							display: flex;
 							flex-direction: row;
 							justify-content: space-around;
 							align-items: center;
+							width: 100%;
 							margin-top: 6px;
-							margin-bottom: 16px;
-							width: 420px;
 							.barber-like {
 								display: flex;
 								justify-content: center;
 								align-items: center;
-								// padding-left: 50px;
 								cursor: pointer;
 							}
 							.barber-socialmedia {
@@ -157,7 +180,16 @@
 								display: flex;
 								justify-content: center;
 								align-items: center;
-								// padding-right: 50px;
+							}
+						}
+
+						// Comment: hover: ONLY the info card changes colour (same light green as before); photo zooms slightly
+						&:hover {
+							.barber-info {
+								background-color: rgba(198, 217, 132, 1);
+							}
+							.barber-img img {
+								transform: scale(1.04);
 							}
 						}
 					}
@@ -170,7 +202,7 @@
 					span {
 						margin-top: 20px;
 						color: #004034;
-						font-family: 'DM Sans';
+						font-family: var(--font-sans);
 						font-size: 24px;
 						font-style: normal;
 						font-weight: 700;
@@ -184,7 +216,7 @@
 		.hero-title {
 			position: absolute;
 			color: #fff;
-			font-family: 'Limelight';
+			font-family: var(--font-serif);
 			font-size: 80px;
 			font-style: normal;
 			font-weight: 400;
@@ -202,7 +234,9 @@
 					flex-direction: row;
 					gap: 50px;
 					img {
+						display: block;
 						height: 590px;
+						border-radius: 20px;
 					}
 					.bdetail-info {
 						display: flex;
@@ -210,7 +244,7 @@
 						padding-top: 60px;
 						.barber-name {
 							color: #004034;
-							font-family: 'Limelight';
+							font-family: var(--font-serif);
 							font-size: 48px;
 							font-style: normal;
 							font-weight: 400;
@@ -224,7 +258,7 @@
 							.barber-level1 {
 								color: #313e3b;
 								text-align: center;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 14px;
 								font-style: normal;
 								font-weight: 700;
@@ -233,7 +267,7 @@
 							}
 							.barber-level2 {
 								color: #004034;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								text-align: center;
 								font-size: 20px;
 								font-style: normal;
@@ -244,7 +278,7 @@
 						}
 						.barber-desc {
 							color: #313e3b;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 16px;
 							font-style: normal;
 							font-weight: 400;
@@ -261,7 +295,7 @@
 							.breview-number {
 								color: #313e3b;
 								text-align: center;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 20px;
 								font-style: normal;
 								font-weight: 500;
@@ -283,7 +317,7 @@
 								.view-cnt {
 									color: #313e3b;
 									text-align: center;
-									font-family: 'DM Sans';
+									font-family: var(--font-sans);
 									font-size: 20px;
 									font-style: normal;
 									font-weight: 500;
@@ -310,13 +344,13 @@
 								width: 100%;
 								height: auto;
 								font-weight: 700px;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 34px;
 							}
 							.follow-status {
 								font-style: italic;
 								font-weight: 600px;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 24px;
 							}
 						}
@@ -336,7 +370,7 @@
 						flex-direction: column;
 						span {
 							color: #004034;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 30px;
 							font-style: normal;
 							font-weight: 600;
@@ -346,7 +380,7 @@
 						}
 						p {
 							color: #121010;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 14px;
 							font-style: normal;
 							font-weight: 400;
@@ -369,7 +403,7 @@
 							span {
 								margin-left: 8px;
 								color: #004034;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 17px;
 								font-style: normal;
 								font-weight: 600;
@@ -401,7 +435,7 @@
 										flex-direction: column;
 										strong {
 											color: #004034;
-											font-family: 'DM Sans';
+											font-family: var(--font-sans);
 											font-size: 15px;
 											font-style: normal;
 											font-weight: 600;
@@ -410,7 +444,7 @@
 										span {
 											margin-top: 4px;
 											color: #121010;
-											font-family: 'DM Sans';
+											font-family: var(--font-sans);
 											font-size: 13px;
 											font-style: normal;
 											font-weight: 400;
@@ -429,7 +463,7 @@
 							p {
 								margin-top: 10px;
 								color: #121010;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 14px;
 								font-style: normal;
 								font-weight: 400;
@@ -452,7 +486,7 @@
 						padding: 30px 38px;
 						.main-title {
 							color: #004034;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 17px;
 							font-style: normal;
 							font-weight: 600;
@@ -461,14 +495,14 @@
 						.review-title {
 							margin-top: 20px;
 							color: #121010;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 14px;
 							font-style: normal;
 							font-weight: 600;
 							line-height: normal;
 							.review-content {
 								color: #121010;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 							}
 						}
 						.rating-row {
@@ -489,7 +523,7 @@
 							border-radius: 8px;
 							border: 1px solid #ddd;
 							color: #717171;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 14px;
 							font-style: normal;
 							font-weight: 400;
@@ -515,7 +549,7 @@
 								cursor: pointer;
 								.title {
 									color: #004034;
-									font-family: 'DM Sans';
+									font-family: var(--font-sans);
 									font-size: 15px;
 									font-style: normal;
 									font-weight: 600;
@@ -538,7 +572,7 @@
 						border: 2px solid #004034;
 						gap: 10px;
 
-						font-family: 'Limelight';
+						font-family: var(--font-serif);
 						font-size: 34px;
 						color: #004034;
 						span {
@@ -552,7 +586,7 @@
 						align-items: center;
 						gap: 10px;
 
-						font-family: 'Limelight';
+						font-family: var(--font-serif);
 						font-size: 24px;
 						color: #fff;
 						background: #004034;

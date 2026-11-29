@@ -12,7 +12,7 @@
 @import '/scss/mobile/pages/admin.scss';
 
 #mobile-wrap {
-	font-family: 'DM Sans', sans-serif;
+	font-family: var(--font-sans);
 
 	.mobile-nav {
 		position: sticky;
@@ -40,7 +40,7 @@
 
 		span {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 18px;
 			line-height: 1;
 		}
@@ -200,84 +200,6 @@
 		}
 	}
 
-	.header-main {
-		padding: 12px 16px 0 16px;
-
-		.hero-mobile {
-			display: flex;
-			flex-direction: column;
-			gap: 16px;
-
-			.hero-top {
-				display: flex;
-				flex-direction: row;
-				align-items: center;
-				justify-content: space-between;
-				gap: 12px;
-				padding: 14px 16px;
-				border-radius: 18px;
-				background: #f7f9f4;
-				border: 1px solid #e3ead9;
-				box-shadow: 0 10px 30px rgba(0, 64, 52, 0.08);
-
-				.hero-slogan {
-					flex: 1;
-					min-width: 0;
-
-					h1 {
-						color: #004034;
-						font-family: 'Limelight', serif;
-						font-size: 18px;
-						font-style: normal;
-						font-weight: 400;
-						line-height: 28px;
-						letter-spacing: 0.2px;
-						white-space: nowrap;
-						overflow: hidden;
-						text-overflow: ellipsis;
-					}
-				}
-
-				.hero-butt-mobile {
-					flex-shrink: 0;
-					display: flex;
-					align-items: center;
-					justify-content: center;
-					padding: 10px 16px;
-					min-width: 142px;
-					border-radius: 999px;
-					background: #004034;
-					box-shadow: 0 10px 24px rgba(0, 64, 52, 0.18);
-
-					p {
-						color: #ffffff;
-						text-align: center;
-						font-family: 'DM Sans';
-						font-size: 10px;
-						font-style: normal;
-						font-weight: 700;
-						line-height: 18px;
-						letter-spacing: 0.3px;
-						text-transform: uppercase;
-					}
-				}
-			}
-
-			.hero-bottom {
-				width: 100%;
-				border-radius: 20px;
-				overflow: hidden;
-				box-shadow: 0 16px 35px rgba(0, 64, 52, 0.12);
-
-				img {
-					width: 100%;
-					height: 220px;
-					object-fit: cover;
-					display: block;
-				}
-			}
-		}
-	}
 
 	.home-page {
 		padding: 0 16px 32px 16px;
@@ -322,7 +244,7 @@
 
 				h1 {
 					color: #004034;
-					font-family: 'Limelight', serif;
+					font-family: var(--font-serif);
 					font-size: 30px;
 					font-style: normal;
 					font-weight: 400;
@@ -334,7 +256,7 @@
 					align-items: center;
 					gap: 6px;
 					color: #004034;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-size: 15px;
 					font-style: normal;
 					font-weight: 500;
@@ -389,7 +311,7 @@
 
 				.stat-number {
 					color: #004034;
-					font-family: 'Limelight', serif;
+					font-family: var(--font-serif);
 					font-size: 24px;
 					font-style: normal;
 					font-weight: 400;
@@ -398,7 +320,7 @@
 
 				.stat-text {
 					color: #004034;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-size: 12px;
 					font-style: normal;
 					font-weight: 700;
@@ -409,7 +331,9 @@
 		}
 
 		.top-barbers {
-			margin-top: 36px;
+			margin: 36px -16px 0;
+			padding: 28px 16px;
+			background: #f7f7f4;
 			overflow: hidden;
 
 			.container {
@@ -421,7 +345,7 @@
 			.top-barber-title {
 				color: #004034;
 				text-align: center;
-				font-family: 'Limelight', serif;
+				font-family: var(--font-serif);
 				font-size: 28px;
 				font-style: normal;
 				font-weight: 400;
@@ -453,6 +377,7 @@
 			.barber-slide {
 				width: 78%;
 				max-width: 320px;
+				flex-shrink: 0; // Swiper's own CSS (not imported here) normally sets this; without it slides squeeze
 			}
 
 			.empty-list {
@@ -462,7 +387,7 @@
 				align-items: center;
 				justify-content: center;
 				color: #004034;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 14px;
 				font-weight: 600;
 				border: 1px dashed #e3ead9;
@@ -470,83 +395,116 @@
 				background: #f9fbf6;
 			}
 
+			// Comment: rounded photo with the info card floating over its bottom (same structure as desktop).
+			// Every property set by the global #mobile-wrap .barber-info / .barber-img / .barber-name / .barber-media
+			// rules (pages/barbers.scss) is overridden here, so they don't leak into this card.
 			.barber-card {
 				width: 100%;
-				height: 330px;
-				background: #ffffff;
-				border: 1px solid #e3ead9;
-				border-radius: 16px;
-				box-shadow: 0 14px 28px rgba(0, 64, 52, 0.1);
-				overflow: hidden;
 				display: flex;
 				flex-direction: column;
-				gap: 10px;
+				background: transparent;
+				border: 0;
+				box-shadow: none;
+			}
+
+			.barber-media {
+				position: relative;
+				display: block;
+				margin: 0;
+				width: 100%;
+				border-radius: 20px;
+				overflow: hidden;
+				box-shadow: 0 14px 28px rgba(0, 64, 52, 0.1);
 			}
 
 			.barber-img {
 				width: 100%;
 				height: 200px;
+				border-radius: 0;
 
 				img {
 					width: 100%;
+					height: 100%;
 					object-fit: cover;
 					object-position: top;
 					display: block;
 				}
 			}
 
+			.barber-info {
+				position: absolute;
+				left: 12px;
+				right: 12px;
+				bottom: 12px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 4px;
+				padding: 10px 14px;
+				background: rgba(255, 255, 255, 0.95);
+				backdrop-filter: blur(6px);
+				-webkit-backdrop-filter: blur(6px);
+				border: 0;
+				border-radius: 16px;
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+				transition: background-color 0.3s ease, transform 0.3s ease;
+			}
+
 			.barber-name {
 				color: #004034;
 				text-align: center;
-				font-family: 'Limelight', serif;
-				font-size: 15px;
+				font-family: var(--font-serif);
+				font-size: 14px;
 				font-style: normal;
 				font-weight: 400;
-				line-height: 18px;
-				padding: 0 10px;
+				line-height: 17px;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				max-width: 100%;
 			}
 
-			.barber-stats {
+			.barber-meta {
 				display: flex;
 				flex-direction: row;
-				justify-content: center;
-				gap: 10px;
-				padding: 4px 12px 10px 12px;
+				justify-content: space-between;
+				align-items: center;
+				width: 100%;
 
-				.stat-chip {
-					flex: 1 1 0;
-					min-width: 96px;
+				.barber-like,
+				.barber-view {
 					display: flex;
 					align-items: center;
-					justify-content: center;
-					gap: 6px;
-					padding: 5px 12px;
-					border-radius: 12px;
-					background: #f7f9f4;
-					border: 1px solid #e3ead9;
+					gap: 4px;
 					color: #004034;
-					font-family: 'DM Sans';
-					font-size: 13px;
-					font-style: normal;
+					font-family: var(--font-sans);
+					font-size: 12px;
 					font-weight: 700;
 					line-height: 16px;
 				}
 
-				.stat-chip.like {
-					background: #c6d9841a;
-					border-color: #c6d984;
+				.barber-like {
+					cursor: pointer;
+				}
+
+				.barber-socialmedia {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					gap: 8px;
+					color: #004034;
 				}
 			}
 
-			.barber-socialmedia {
-				display: flex;
-				flex-direction: row;
-				justify-content: center;
-				align-items: center;
-				gap: 10px;
-				padding: 2px 0 10px 0;
-				color: #004034;
+			// Comment: on touch, a tap gives the same light-green info card as the desktop hover
+			.barber-card:active .barber-info {
+				background-color: rgba(198, 217, 132, 1);
 			}
+
+
+
+
+
 		}
 
 		.review-frame {
@@ -569,7 +527,7 @@
 
 					.review-main-title {
 						color: #004034;
-						font-family: 'Limelight', serif;
+						font-family: var(--font-serif);
 						font-size: 28px;
 						font-style: normal;
 						font-weight: 400;
@@ -578,7 +536,7 @@
 
 					.review-subtitle {
 						color: #313e3b;
-						font-family: 'DM Sans';
+						font-family: var(--font-sans);
 						font-size: 14px;
 						font-style: normal;
 						font-weight: 400;
@@ -609,7 +567,7 @@
 					align-items: center;
 					justify-content: center;
 					color: #004034;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-size: 14px;
 					font-weight: 600;
 					border: 1px dashed #e3ead9;
@@ -639,7 +597,7 @@
 
 					.review-comment {
 						color: #121010;
-						font-family: 'DM Sans';
+						font-family: var(--font-sans);
 						font-size: 14px;
 						font-weight: 400;
 						line-height: 20px;
@@ -666,7 +624,7 @@
 
 							.review-username {
 								color: #313e3b;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 15px;
 								font-weight: 700;
 								line-height: 18px;
@@ -678,7 +636,9 @@
 		}
 
 		.journal {
-			margin-top: 40px;
+			margin: 40px -16px 0;
+			padding: 28px 16px 8px;
+			background: #f7f7f4;
 			justify-content: center;
 
 			.container {
@@ -690,7 +650,7 @@
 
 			.grooming-blog {
 				color: #004034;
-				font-family: 'Limelight', serif;
+				font-family: var(--font-serif);
 				font-size: 28px;
 				font-style: normal;
 				font-weight: 400;
@@ -710,7 +670,7 @@
 				align-items: center;
 				justify-content: center;
 				color: #004034;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 14px;
 				font-weight: 600;
 				border: 1px dashed #e3ead9;
@@ -725,26 +685,36 @@
 				gap: 10px;
 			}
 
+			// Comment: rounded photo + floating info card, half of it overlapping the photo (same as desktop)
 			.journal-card {
 				width: 100%;
 				max-width: 400px;
-				height: 370px;
-				background: #fff;
-				border: 1px solid #e3ead9;
-				border-radius: 16px;
-				box-shadow: 0 14px 28px rgba(0, 64, 52, 0.12);
-				overflow: hidden;
+				height: auto;
+				padding: 0;
+				background: transparent;
+				border: 0;
+				border-radius: 0;
+				box-shadow: none;
+				overflow: visible;
+				&:hover,
+				&:active {
+					border: 0;
+					background: transparent;
+				}
 			}
 
 			.journal-category {
 				position: relative;
-				display: flex;
+				display: block;
 				height: 200px;
 				width: 100%;
+				border-radius: 20px;
+				overflow: hidden;
+				box-shadow: 0 14px 28px rgba(0, 64, 52, 0.12);
 
 				.journal-images {
 					width: 100%;
-					height: 240px;
+					height: 100%;
 					object-fit: cover;
 					display: block;
 				}
@@ -756,7 +726,7 @@
 					background-color: rgba(242, 205, 92, 1);
 					color: #004034;
 					text-align: center;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-size: 14px;
 					font-style: normal;
 					font-weight: 700;
@@ -771,26 +741,55 @@
 				}
 			}
 
-			.journal-title {
-				color: #004034;
-				font-family: 'Limelight', serif;
-				font-size: 20px;
-				font-style: normal;
-				font-weight: 400;
-				line-height: 24px;
-				padding: 42px 14px 4px 14px;
+			.journal-info {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				margin: 0 12px;
+				padding: 10px 14px;
+				background: rgba(255, 255, 255, 0.95);
+				backdrop-filter: blur(6px);
+				-webkit-backdrop-filter: blur(6px);
+				border-radius: 16px;
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+				transform: translateY(-50%);
+				transition: background-color 0.3s ease;
 			}
 
-			.journal-info {
+			.journal-card:active .journal-info {
+				background-color: rgba(198, 217, 132, 1);
+			}
+
+			.journal-title {
+				color: #004034;
+				font-family: var(--font-serif);
+				font-size: 17px;
+				font-style: normal;
+				font-weight: 400;
+				line-height: 21px;
+				margin-top: 0;
+				padding: 0;
+			}
+
+			.journal-meta {
 				display: flex;
 				flex-direction: row;
 				align-items: center;
 				gap: 12px;
-				padding: 6px 14px 0 14px;
+
+				.journal-date,
+				.journal-comment,
+				.journal-view {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+				}
 
 				span {
 					color: #313e3b;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-size: 12px;
 					font-style: normal;
 					font-weight: 600;
@@ -803,6 +802,10 @@
 					font-size: 16px;
 				}
 			}
+
+
+
+
 		}
 	}
 
@@ -824,13 +827,13 @@
 
 			.signup {
 				h1 {
-					font-family: 'Limelight', serif;
+					font-family: var(--font-serif);
 					font-size: 22px;
 					font-weight: 400;
 					line-height: 26px;
 				}
 				p {
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-size: 14px;
 					line-height: 18px;
 					color: #dfe9d0;
@@ -891,7 +894,7 @@
 				background: rgba(255, 255, 255, 0.04);
 				border: 1px solid rgba(198, 217, 132, 0.25);
 				color: #f2f5ee;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 13px;
 				font-weight: 700;
 				text-transform: uppercase;
@@ -907,7 +910,7 @@
 				display: grid;
 				grid-template-columns: repeat(2, minmax(0, 1fr));
 				gap: 6px 10px;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 13px;
 				line-height: 18px;
 				color: #e5edd7;
@@ -915,7 +918,7 @@
 
 			.brand {
 				margin-top: 6px;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				color: #c6d984;
 			}
@@ -962,7 +965,7 @@
 
 		span {
 			color: #004034;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 15px;
 			font-weight: 700;
 		}
@@ -978,7 +981,7 @@
 		padding: 13px 14px;
 		border-radius: 12px;
 		color: #004034;
-		font-family: 'DM Sans';
+		font-family: var(--font-sans);
 		font-size: 15px;
 		font-weight: 700;
 		transition: all 0.2s ease;
@@ -1010,7 +1013,7 @@
 		border-radius: 999px;
 		background: #004034;
 		color: #ffffff !important;
-		font-family: 'DM Sans';
+		font-family: var(--font-sans);
 		font-size: 14px;
 		font-weight: 700;
 		text-transform: none;

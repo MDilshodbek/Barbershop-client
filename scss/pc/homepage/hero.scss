@@ -1,0 +1,681 @@
+// Comment: homepage Header + Hero (desktop, tablet, mobile). Markup: libs/components/homepage/HeaderHero.tsx
+
+$hero-green: #0f3d2e;
+$hero-accent: #2e8b3d;
+$hero-sage: #e6f0e8;
+$hero-bg: #f7f7f4;
+$hero-text: #4a4a4a;
+$hero-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+@keyframes heroFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes heroZoomOut {
+	from {
+		opacity: 0;
+		transform: scale(1.05);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes heroBarIn {
+	from {
+		opacity: 0;
+		transform: translate(-50%, calc(50% + 20px));
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 50%);
+	}
+}
+
+@keyframes heroShapeIn {
+	from {
+		opacity: 0;
+		transform: translateX(-16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+// Comment: shared pieces (typography, CTA, feature items) for both wraps
+@mixin hero-common {
+	.hero-defs {
+		position: absolute;
+		width: 0;
+		height: 0;
+		overflow: hidden;
+	}
+
+	.hero-anim {
+		opacity: 0;
+		animation: heroFadeUp 0.7s $hero-ease forwards;
+	}
+
+	.hero-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+
+		span {
+			color: $hero-green;
+			font-family: var(--font-sans);
+			font-size: 12.5px;
+			font-weight: 600;
+			letter-spacing: 2px;
+			line-height: 1;
+			text-transform: uppercase;
+		}
+
+		.hero-eyebrow-line {
+			display: block;
+			width: 44px;
+			height: 1px;
+			background: rgba($hero-green, 0.45);
+		}
+	}
+
+	.hero-title {
+		color: $hero-green;
+		font-family: var(--font-serif);
+		// font-size: 30px;
+		font-weight: 400;
+		letter-spacing: -0.5px;
+
+		em {
+			display: block;
+			color: $hero-accent;
+			font-style: normal;
+		}
+	}
+
+	.hero-subtitle {
+		max-width: 420px;
+		color: $hero-text;
+		font-family: var(--font-sans);
+		font-size: 18px;
+		font-weight: 400;
+		line-height: 1.6;
+	}
+
+	.hero-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 14px 28px;
+		border-radius: 999px;
+		background: $hero-green;
+		color: #fff;
+		text-decoration: none;
+		box-shadow: 0 8px 20px rgba($hero-green, 0.18);
+		transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+
+		span {
+			color: #fff;
+			font-family: var(--font-sans);
+			font-size: 15px;
+			font-weight: 600;
+			line-height: 20px;
+		}
+
+		.hero-cta-icon {
+			font-size: 20px;
+		}
+
+		.hero-cta-arrow {
+			font-size: 18px;
+			transition: transform 0.25s ease;
+		}
+
+		&:hover {
+			background: #17573f;
+			box-shadow: 0 14px 30px rgba($hero-green, 0.28);
+			transform: translateY(-1px);
+
+			.hero-cta-arrow {
+				transform: translateX(4px);
+			}
+		}
+
+		&:focus-visible {
+			outline: 3px solid rgba($hero-accent, 0.45);
+			outline-offset: 3px;
+		}
+	}
+
+	.hero-actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 16px 28px;
+	}
+
+	.hero-features {
+		background: #fff;
+		border-radius: 20px;
+		box-shadow: 0 18px 45px rgba($hero-green, 0.1), 0 2px 6px rgba($hero-green, 0.04);
+	}
+
+	.hero-feature {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		min-width: 0;
+	}
+
+	.hero-feature-icon {
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 54px;
+		height: 54px;
+		border-radius: 50%;
+		background: $hero-sage;
+		color: $hero-green;
+
+		svg {
+			font-size: 24px;
+		}
+	}
+
+	.hero-feature-text {
+		min-width: 0;
+
+		h3 {
+			margin: 0 0 4px;
+			color: $hero-green;
+			font-family: var(--font-serif);
+			font-size: 18px;
+			font-weight: 400;
+			line-height: 1.2;
+			transition: color 0.25s ease;
+		}
+
+		p {
+			margin: 0;
+			color: $hero-text;
+			font-family: var(--font-sans);
+			font-size: 14px;
+			line-height: 1.4;
+		}
+	}
+
+	// Comment: clickable info items (Location, Community) are real links
+	a.hero-feature {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.hero-feature--link {
+		cursor: pointer;
+
+		.hero-feature-icon {
+			transition: background-color 0.25s ease, color 0.25s ease;
+		}
+
+		&:hover,
+		&:focus-visible {
+			.hero-feature-icon {
+				background: $hero-accent;
+				color: #fff;
+			}
+
+			.hero-feature-text h3 {
+				color: $hero-accent;
+			}
+
+			.hero-feature-arrow {
+				transform: translateX(4px);
+			}
+		}
+
+		&:focus-visible {
+			outline: 3px solid rgba($hero-accent, 0.45);
+			outline-offset: 4px;
+			border-radius: 12px;
+		}
+	}
+
+	// Comment: inline, so it always follows the last word even when the title wraps
+	.hero-feature-arrow {
+		font-size: 18px !important;
+		margin-left: 4px;
+		vertical-align: -3px;
+		transition: transform 0.25s ease;
+	}
+
+	// Comment: live open/closed status under the opening hours (computed in the shop's time zone)
+	.hero-feature-status {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 3px;
+		font-weight: 600;
+
+		i {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+		}
+
+		&.is-open {
+			color: $hero-accent;
+
+			i {
+				background: $hero-accent;
+				box-shadow: 0 0 0 3px rgba($hero-accent, 0.18);
+			}
+		}
+
+		&.is-closed {
+			color: #8a918c;
+
+			i {
+				background: #a7ada9;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-anim,
+		.hero-features,
+		.hero-media-photo img,
+		.hero-media-shape,
+		.hero-media-edge {
+			opacity: 1 !important;
+			animation: none !important;
+		}
+	}
+}
+
+/** DESKTOP + TABLET **/
+#pc-wrap .header-main {
+	position: relative;
+	width: 100%;
+	margin-top: 90px; // fixed navbar height
+	margin-bottom: 70px; // room for the half of the feature bar that hangs below the hero
+
+	.hero {
+		@include hero-common;
+		position: relative;
+		height: 630px;
+		background: $hero-bg;
+
+		// Comment: soft sage glow behind the text for depth
+		&::before {
+			content: '';
+			position: absolute;
+			top: -120px;
+			left: -160px;
+			width: 560px;
+			height: 560px;
+			border-radius: 50%;
+			// background: radial-gradient(circle, rgba($hero-sage, 0.9) 0%, rgba($hero-sage, 0) 70%);
+			pointer-events: none;
+			z-index: 1; // above the cream panel layer (no seam where the panel starts), below the text (z-index 2)
+		}
+	}
+
+	.hero-media {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: 60%;
+	}
+
+	// Comment: all layers share one box that starts 25% (of the photo area) further left,
+	// so the diagonal curve can sweep from top-right down to bottom-left across the whole hero
+	.hero-media-sage,
+	.hero-media-shape,
+	.hero-media-photo,
+	.hero-media-panel,
+	.hero-media-edge {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: -25%;
+		right: 0;
+	}
+
+	// Comment: gradient inner shadow along the divider, fading to the LEFT into the cream panel.
+	// How it works: the fill covers the area RIGHT of the oval and casts stacked drop-shadows to the left;
+	// the wrapper is then clipped to the panel shape (filter runs before clip-path), so only the part of
+	// the shadow that falls INSIDE the panel stays visible. Colours step from deep green at the edge,
+	// through accent green, to soft sage furthest left.
+	.hero-media-edge {
+		pointer-events: none;
+		clip-path: url(#hero-clip-panel);
+		-webkit-clip-path: url(#hero-clip-panel);
+		filter: drop-shadow(-3px 0 5px rgba($hero-green, 0.3)) drop-shadow(-12px 0 16px rgba($hero-accent, 0.16))
+			drop-shadow(-28px 0 36px rgba($hero-sage, 0.95));
+		opacity: 0;
+		animation: heroShapeIn 0.9s $hero-ease 0.2s forwards;
+
+		.hero-media-edge-fill {
+			position: absolute;
+			inset: 0;
+			background: $hero-green;
+			clip-path: url(#hero-clip-panel-outside);
+			-webkit-clip-path: url(#hero-clip-panel-outside);
+		}
+	}
+
+	// Comment: cream text panel, the FRONT layer. Its curved right edge overlaps the photo.
+	// The shadow sits on the wrapper because clip-path would cut off a shadow on the clipped element itself.
+	.hero-media-panel {
+		pointer-events: none;
+		// filter: drop-shadow(8px 0 18px rgba(15, 61, 46, 0.22));
+		// Comment: filter runs before clip-path, so this trims the shadow everywhere except the curved right edge
+		clip-path: inset(0 -60px 0 0);
+
+		.hero-media-panel-fill {
+			position: absolute;
+			inset: 0 0 0 -2px; // 2px under the wrapper's clip, so no hairline shows at the panel's left edge
+			background: $hero-bg;
+			clip-path: url(#hero-clip-panel);
+			-webkit-clip-path: url(#hero-clip-panel);
+		}
+	}
+
+	// Comment: pale sage wave, the back layer
+	.hero-media-sage {
+		// background: linear-gradient(180deg, #e9f1ea 0%, #d8e7db 100%);
+		clip-path: url(#hero-clip-sage);
+		-webkit-clip-path: url(#hero-clip-sage);
+		opacity: 0;
+		animation: heroShapeIn 0.9s $hero-ease 0.05s forwards;
+	}
+
+	// Comment: dark green band peeking out along the photo edge, widest at the bottom
+	.hero-media-shape {
+		// background: linear-gradient(170deg, #1b5a41 0%, $hero-green 75%);
+		clip-path: url(#hero-clip-band);
+		-webkit-clip-path: url(#hero-clip-band);
+		opacity: 0;
+		animation: heroShapeIn 0.9s $hero-ease 0.1s forwards;
+	}
+
+	.hero-media-photo {
+		// overflow: hidden;
+		clip-path: url(#hero-clip-photo);
+		-webkit-clip-path: url(#hero-clip-photo);
+
+		// Comment: the image starts where the photo becomes visible (not at the layer's far-left edge),
+		// so the barber in the hat stays in frame next to the curve
+		img {
+			position: absolute;
+			top: 0;
+			left: 20%;
+			width: 80%;
+			height: 100%;
+			display: block;
+			object-fit: cover;
+			object-position: 2% center;
+			opacity: 0;
+			animation: heroZoomOut 1.2s $hero-ease 0.15s forwards;
+		}
+	}
+
+	.hero-inner {
+		position: relative;
+		z-index: 2;
+		width: 1200px;
+		max-width: calc(100% - 64px);
+		height: 100%;
+		margin: 0 auto;
+		justify-content: center;
+		padding-bottom: 56px; // keep the copy visually centred above the feature bar
+		box-sizing: border-box;
+	}
+
+	.hero-copy {
+		max-width: 440px;
+	}
+
+	.hero-title {
+		margin: 22px 0 20px;
+		font-size: 50px;
+		line-height: 1.06;
+	}
+
+	.hero-subtitle {
+		margin: 0 0 36px;
+	}
+
+	.hero-actions {
+		flex-wrap: nowrap;
+		gap: 24px;
+		width: max-content;
+	}
+
+	.hero-features {
+		position: absolute;
+		z-index: 3;
+		left: 50%;
+		bottom: 0;
+		width: 1080px;
+		max-width: calc(100% - 64px);
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		padding: 26px 0;
+		box-sizing: border-box;
+		opacity: 0;
+		transform: translate(-50%, 50%);
+		animation: heroBarIn 0.8s $hero-ease 0.45s forwards;
+	}
+
+	.hero-feature {
+		padding: 0 22px;
+
+		& + .hero-feature {
+			border-left: 1px solid #e8eae6;
+		}
+	}
+
+	// Comment: tablet / narrow desktop: text and image stay side by side, just tighter
+	@media (max-width: 1200px) {
+		.hero {
+			height: 560px;
+		}
+
+		.hero-media {
+			width: 52%;
+		}
+
+		.hero-copy {
+			max-width: 440px;
+		}
+
+		.hero-title {
+			font-size: 44px;
+		}
+
+		.hero-subtitle {
+			font-size: 17px;
+			max-width: 380px;
+		}
+
+		// Comment: info bar becomes a 2x2 grid; it is taller, so leave more room under the hero
+		&.header-main {
+			margin-bottom: 110px;
+		}
+
+		.hero-features {
+			grid-template-columns: repeat(2, 1fr);
+			padding: 0;
+		}
+
+		.hero-feature {
+			padding: 20px 24px;
+			gap: 12px;
+
+			& + .hero-feature {
+				border-left: 0;
+			}
+
+			&:nth-child(odd) {
+				border-right: 1px solid #e8eae6;
+			}
+
+			&:nth-child(-n + 2) {
+				border-bottom: 1px solid #e8eae6;
+			}
+		}
+
+		.hero-feature-icon {
+			width: 46px;
+			height: 46px;
+
+			svg {
+				font-size: 21px;
+			}
+		}
+
+		.hero-feature-text h3 {
+			font-size: 16px;
+		}
+
+		.hero-feature-text p {
+			font-size: 13px;
+		}
+	}
+}
+
+/** MOBILE: text first, then a rounded image, then a 2x2 feature grid **/
+#mobile-wrap .header-main {
+	padding: 20px 16px 0;
+
+	.hero--mobile {
+		@include hero-common;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.hero-inner {
+		order: 1;
+	}
+
+	.hero-media {
+		order: 2;
+		position: relative;
+		height: 240px;
+		border-radius: 20px;
+		overflow: hidden;
+		box-shadow: 0 16px 35px rgba($hero-green, 0.12);
+	}
+
+	.hero-media-sage,
+	.hero-media-shape,
+	.hero-media-panel,
+	.hero-media-edge {
+		display: none;
+	}
+
+	.hero-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.hero-video-btn {
+		justify-content: center;
+	}
+
+	.hero-media-photo {
+		height: 100%;
+
+		img {
+			width: 100%;
+			height: 100%;
+			display: block;
+			object-fit: cover;
+			object-position: 22% center;
+			opacity: 0;
+			animation: heroZoomOut 1.1s $hero-ease 0.15s forwards;
+		}
+	}
+
+	.hero-title {
+		margin: 16px 0 14px;
+		font-size: 36px;
+		line-height: 1.08;
+	}
+
+	.hero-eyebrow span {
+		font-size: 11px;
+		letter-spacing: 1.6px;
+	}
+
+	.hero-subtitle {
+		margin: 0 0 24px;
+		font-size: 16px;
+	}
+
+	.hero-cta {
+		display: flex;
+		width: 100%;
+		justify-content: center;
+		box-sizing: border-box;
+	}
+
+	.hero-features {
+		order: 3;
+		margin-top: -4px; // 20px stack gap - 4px = 16px below the hero image (no overlap on mobile)
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		padding: 6px;
+		opacity: 0;
+		animation: heroFadeUp 0.7s $hero-ease 0.45s forwards;
+	}
+
+	.hero-feature {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+		padding: 16px 14px;
+
+		&:nth-child(odd) {
+			border-right: 1px solid #eef0ec;
+		}
+
+		&:nth-child(-n + 2) {
+			border-bottom: 1px solid #eef0ec;
+		}
+	}
+
+	.hero-feature-icon {
+		width: 36px;
+		height: 36px;
+
+		svg {
+			font-size: 18px;
+		}
+	}
+
+	.hero-feature-text h3 {
+		font-size: 14px;
+	}
+
+	.hero-feature-text p {
+		font-size: 12px;
+	}
+
+	.hero-feature-arrow {
+		font-size: 15px !important;
+	}
+}

@@ -11,7 +11,7 @@
 
 		.tit {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 20px;
 			margin-bottom: 4px;
 		}
@@ -36,7 +36,7 @@
 				background: #f7f9f4;
 				border: 1px solid #e3ead9;
 				color: #004034;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 700;
 				cursor: pointer;
@@ -83,7 +83,7 @@
 			align-items: center;
 			gap: 6px;
 			color: #004034;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 13px;
 			padding: 20px 0;
 
@@ -113,7 +113,7 @@
 
 		.tit {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 20px;
 			text-align: center;
 		}
@@ -154,7 +154,7 @@
 
 		.main-title-box .main-title {
 			color: #004034;
-			font-family: 'Limelight', serif;
+			font-family: var(--font-serif);
 			font-size: 20px;
 			margin-bottom: 12px;
 		}
@@ -173,7 +173,7 @@
 
 			.title {
 				color: #7c887f;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 12px;
 				font-weight: 700;
 				text-transform: uppercase;
@@ -189,7 +189,7 @@
 				border: 1px solid #e3ead9;
 				background: #f9fbf6;
 				padding: 0 12px;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 14px;
 			}
 		}
@@ -205,14 +205,14 @@
 				border: 1px solid #e3ead9;
 				background: #f9fbf6;
 				padding: 10px 12px;
-				font-family: 'DM Sans';
+				font-family: var(--font-sans);
 				font-size: 14px;
 			}
 		}
 
 		.upload-title {
 			color: #004034;
-			font-family: 'DM Sans';
+			font-family: var(--font-sans);
 			font-size: 13px;
 			font-weight: 700;
 			margin-top: 6px;
@@ -266,7 +266,7 @@
 
 				.next-button-text {
 					color: #ffffff;
-					font-family: 'DM Sans';
+					font-family: var(--font-sans);
 					font-weight: 700;
 					text-transform: none;
 				}

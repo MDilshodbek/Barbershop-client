@@ -17,7 +17,7 @@
 					gap: 35px;
 					h1 {
 						color: #004034;
-						font-family: 'Limelight';
+						font-family: var(--font-serif);
 						font-size: 48px;
 						font-style: normal;
 						font-weight: 400;
@@ -25,7 +25,7 @@
 					}
 					.mission-desc {
 						color: #004034;
-						font-family: 'DM Sans';
+						font-family: var(--font-sans);
 						font-size: 18px;
 						font-style: normal;
 						font-weight: 400;
@@ -36,6 +36,9 @@
 				.mission-img {
 					max-width: 100%;
 					flex: 3;
+					img {
+						border-radius: 30px;
+					}
 				}
 				.statistics {
 					display: flex;
@@ -44,7 +47,7 @@
 					flex: 3;
 					.stat-number {
 						color: #004034;
-						font-family: 'Limelight';
+						font-family: var(--font-serif);
 						font-size: 64px;
 						font-style: normal;
 						font-weight: 400;
@@ -54,7 +57,7 @@
 					}
 					.stat-text {
 						color: #004034;
-						font-family: 'DM Sans';
+						font-family: var(--font-sans);
 						font-size: 15px;
 						font-style: normal;
 						font-weight: 700;
@@ -67,6 +70,8 @@
 		}
 		.top-barbers {
 			margin-top: 100px;
+			padding: 80px 0;
+			background: #f7f7f4;
 			.container {
 				flex-direction: column;
 				align-items: center;
@@ -74,7 +79,7 @@
 			.top-barber-title {
 				color: #004034;
 				text-align: center;
-				font-family: 'Limelight';
+				font-family: var(--font-serif);
 				font-size: 48px;
 				font-style: normal;
 				font-weight: 400;
@@ -92,48 +97,70 @@
 					justify-content: center;
 					align-items: center;
 				}
-				.barber-info {
+				.barber-card {
 					display: flex;
 					flex-direction: column;
-					justify-content: space-between;
-					align-items: center;
-					background: transparent;
-					border: 5px solid transparent;
-					&:hover {
-						border-color: rgba(198, 217, 132, 1);
-						background: rgba(198, 217, 132, 1);
+					padding: 5px; // same footprint as the old 5px transparent border, so the gap between cards is unchanged
+					cursor: pointer;
+
+					// Comment: rounded photo wrapper; overflow clips the image (and its hover zoom) to the corners
+					.barber-media {
+						position: relative;
+						border-radius: 20px;
+						overflow: hidden;
 					}
+
 					.barber-img {
 						cursor: pointer;
 						img {
+							display: block;
 							width: 420px;
 							height: 470px;
 							object-fit: cover;
+							transition: transform 0.5s ease;
 						}
 					}
+
+					// Comment: floating info card, kept inside the bottom of the photo
+					.barber-info {
+						position: absolute;
+						left: 12px;
+						right: 12px;
+						bottom: 12px;
+						display: flex;
+						flex-direction: column;
+						align-items: center;
+						padding: 14px 18px;
+						background: rgba(255, 255, 255, 0.95);
+						backdrop-filter: blur(6px);
+						-webkit-backdrop-filter: blur(6px);
+						border-radius: 16px;
+						box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+						transition: background-color 0.3s ease, transform 0.3s ease;
+					}
+
 					.barber-name {
 						color: #004034;
-						font-family: 'Limelight';
+						font-family: var(--font-serif);
 						font-size: 26px;
 						font-style: normal;
 						font-weight: 400;
 						line-height: 30px;
-						margin-top: 20px;
+						text-align: center;
 					}
-					.barber-media {
+
+					.barber-meta {
 						display: flex;
 						flex-direction: row;
 						justify-content: space-around;
 						align-items: center;
+						width: 100%;
 						margin-top: 6px;
-						margin-bottom: 16px;
-						width: 420px;
 						.barber-like {
 							display: flex;
 							justify-content: center;
 							align-items: center;
 							cursor: pointer;
-							// padding-left: 50px;
 						}
 						.barber-socialmedia {
 							display: flex;
@@ -144,7 +171,16 @@
 							display: flex;
 							justify-content: center;
 							align-items: center;
-							// padding-right: 50px;
+						}
+					}
+
+					// Comment: hover: ONLY the info card changes colour (same light green as before); photo zooms slightly
+					&:hover {
+						.barber-info {
+							background-color: rgba(198, 217, 132, 1);
+						}
+						.barber-img img {
+							transform: scale(1.04);
 						}
 					}
 				}
@@ -152,7 +188,9 @@
 		}
 		.journal {
 			margin-top: 100px;
-			margin-bottom: 100px;
+			// margin-bottom: 100px;
+			padding: 80px 0 0px;
+			background: #f7f7f4;
 			.container {
 				flex-direction: column;
 				justify-content: space-between;
@@ -161,7 +199,7 @@
 					justify-content: center;
 					align-items: center;
 					color: #004034;
-					font-family: 'Limelight';
+					font-family: var(--font-serif);
 					font-size: 48px;
 					font-style: normal;
 					font-weight: 400;
@@ -182,23 +220,31 @@
 					.journal-card {
 						display: flex;
 						flex-direction: column;
-						height: 500px;
+						height: auto;
 						width: 420px;
+						padding: 10px; // same footprint as the old 10px transparent border, so the row layout is unchanged
+						border: 0;
 						background: transparent;
-						border: 10px solid transparent;
+						cursor: pointer;
 						&:hover {
-							border-color: rgba(198, 217, 132, 1);
-							background: rgba(198, 217, 132, 1);
+							border: 0;
+							background: transparent;
 						}
+
+						// Comment: rounded photo wrapper; overflow clips the image (and its hover zoom) to the corners
 						.journal-category {
 							position: relative;
-							display: flex;
-							height: 420px;
-							width: auto;
+							display: block;
+							height: auto;
+							width: 100%;
+							border-radius: 20px;
+							overflow: hidden;
 							.journal-images {
+								display: block;
 								width: 100%;
 								height: 366px;
 								object-fit: cover;
+								transition: transform 0.5s ease;
 							}
 							.journal-category-title {
 								position: absolute;
@@ -208,7 +254,7 @@
 								background-color: rgba(242, 205, 92, 1);
 								color: #004034;
 								text-align: center;
-								font-family: 'DM Sans';
+								font-family: var(--font-sans);
 								font-size: 15px;
 								font-style: normal;
 								font-weight: 700;
@@ -218,34 +264,60 @@
 								align-items: center;
 								top: 20px;
 								left: 20px;
+								border-radius: 10px;
 							}
 						}
+
+						// Comment: floating info card; translateY(-50%) makes exactly half of it overlap the photo
+						.journal-info {
+							position: relative;
+							z-index: 1;
+							display: flex;
+							flex-direction: column;
+							gap: 10px;
+							margin: 0 12px;
+							padding: 14px 18px;
+							background: rgba(255, 255, 255, 0.95);
+							backdrop-filter: blur(6px);
+							-webkit-backdrop-filter: blur(6px);
+							border-radius: 16px;
+							box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+							transform: translateY(-50%);
+							transition: background-color 0.3s ease, transform 0.3s ease;
+						}
+
 						.journal-title {
 							color: #004034;
-							font-family: 'Limelight';
-							font-size: 26px;
+							font-family: var(--font-serif);
+							font-size: 24px;
 							font-style: normal;
 							font-weight: 400;
-							line-height: 30px; /* 115.385% */
-							margin-top: 15px;
+							line-height: 28px;
+							margin-top: 0;
 						}
-						.journal-info {
+
+						.journal-meta {
 							display: flex;
 							flex-direction: row;
-							margin-top: 15px;
 							justify-content: flex-start;
 							gap: 20px;
-							.journal-date {
-								display: flex;
-								flex-direction: row;
-							}
-							.journal-comment {
-								display: flex;
-								flex-direction: row;
-							}
+							.journal-date,
+							.journal-comment,
 							.journal-view {
 								display: flex;
 								flex-direction: row;
+								align-items: center;
+								gap: 4px;
+							}
+						}
+
+						// Comment: hover: ONLY the info card changes colour (same light green as before); photo zooms slightly
+						&:hover {
+							.journal-info {
+								background-color: rgba(198, 217, 132, 1);
+							}
+							.journal-images {
+								transform: scale(1.04);
 							}
 						}
 					}
@@ -270,7 +342,7 @@
 					align-items: center;
 					.review-main-title {
 						color: #004034;
-						font-family: 'Limelight';
+						font-family: var(--font-serif);
 						font-size: 48px;
 						font-style: normal;
 						text-align: center;
@@ -280,7 +352,7 @@
 					.review-subtitle {
 						color: #313e3b;
 						text-align: center;
-						font-family: 'DM Sans';
+						font-family: var(--font-sans);
 						font-size: 16px;
 						font-style: normal;
 						font-weight: 400;
@@ -330,7 +402,7 @@
 						.review-comment {
 							// padding-top: 15px;
 							color: #121010;
-							font-family: 'DM Sans';
+							font-family: var(--font-sans);
 							font-size: 16px;
 							font-weight: 400;
 							line-height: 24px;
@@ -354,7 +426,7 @@
 								gap: 7px;
 								.review-username {
 									color: #313e3b;
-									font-family: 'DM Sans';
+									font-family: var(--font-sans);
 									font-size: 18px;
 									font-weight: 700;
 									line-height: 24px;
